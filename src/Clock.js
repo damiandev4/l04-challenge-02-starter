@@ -4,10 +4,14 @@ function Clock() {
   const [time, setTime] = useState(new Date());
   
   useEffect(() => {
-    const timeInterval = window.setInterval (() => {
-      setTime(new Date())
+    const timeInterval = window.setInterval(() => {
+      setTime(new Date());
     }, 1000);
-  }, [])
+    return () => {
+      window.clearInterval(timeInterval);
+    };
+  }, []);
+
   return (
     <p className="clock">
       {time.toLocaleString("en-US", {
